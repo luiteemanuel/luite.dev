@@ -35,12 +35,6 @@ export interface Certification {
   issuer: string;
 }
 
-export interface AboutPhoto {
-  src: string;
-  alt: string;
-  caption: string;
-}
-
 export interface ExperienceRole {
   title: string;
   period: string;
@@ -138,8 +132,11 @@ export interface PortfolioContent {
     eyebrow: string;
     title: string;
     paragraphs: RichTextSegment[][];
-    photoHint: string;
-    photos: AboutPhoto[];
+    highlightsTitle: string;
+    highlights: {
+      label: string;
+      value: string;
+    }[];
   };
   experience: {
     eyebrow: string;
@@ -595,13 +592,12 @@ export const PORTFOLIO_DATA: Record<Lang, PortfolioContent> = {
           { text: ", e sigo construindo projetos open-source explorando sistemas distribuídos, Rust/Tauri e IA Generativa aplicada." },
         ],
       ],
-      photoHint: "Clique na foto para ampliar",
-      photos: [
-        {
-          src: "./images/about-casual.jpg",
-          alt: "Luite Emanuel em ambiente casual",
-          caption: "No dia a dia · Goianésia, GO",
-        },
+      highlightsTitle: "resumo_rápido.yml",
+      highlights: [
+        { label: "Base", value: "Goianésia, GO · Brasil" },
+        { label: "Formação", value: "Sistemas de Informação · UEG" },
+        { label: "Atuação atual", value: "Engenheiro de Dados Sênior @ Capitani Group" },
+        { label: "Foco", value: "Data Mesh · Serverless · IA Aplicada" },
       ],
     },
     experience: {
@@ -1276,13 +1272,12 @@ export const PORTFOLIO_DATA: Record<Lang, PortfolioContent> = {
           { text: ", while exploring open-source tooling around distributed systems, Rust/Tauri, and applied GenAI." },
         ],
       ],
-      photoHint: "Click photo to expand",
-      photos: [
-        {
-          src: "./images/about-casual.jpg",
-          alt: "Casual photo of Luite Emanuel",
-          caption: "Day-to-day · Goianésia, Brazil",
-        },
+      highlightsTitle: "quick_profile.yml",
+      highlights: [
+        { label: "Base", value: "Goianésia, GO · Brazil" },
+        { label: "Education", value: "B.S. in Information Systems · UEG" },
+        { label: "Current role", value: "Senior Data Engineer @ Capitani Group" },
+        { label: "Focus", value: "Data Mesh · Serverless · Applied AI" },
       ],
     },
     experience: {
