@@ -20,9 +20,9 @@ O build gera a pasta estática `out/` (incluindo `.nojekyll` para preservar `_ne
 
 ## Deploy no GitHub Pages
 
-O workflow [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) publica automaticamente o conteúdo de `out/` a cada push na branch `main`:
+O workflow [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) publica automaticamente o conteúdo de `out/` a cada push na branch `main` (detectando o `basePath` automaticamente via `actions/configure-pages`):
 
-1. Crie o repositório público **`luiteemanuel.github.io`** no GitHub.
+1. Crie o repositório público **`luite.dev`** no GitHub.
 2. Envie o código:
    ```bash
    git push -u origin main
@@ -31,7 +31,7 @@ O workflow [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) public
 
 ## Domínio customizado (`luite.is-a.dev`)
 
-Depois que o site estiver publicado em `https://luiteemanuel.github.io/`:
+Depois que o site estiver publicado em `https://luiteemanuel.github.io/luite.dev/`:
 
 1. Faça um fork de `is-a-dev/register` e crie o arquivo `domains/luite.json`:
    ```json
@@ -46,4 +46,4 @@ Depois que o site estiver publicado em `https://luiteemanuel.github.io/`:
    }
    ```
 2. Abra o Pull Request e aguarde a aprovação.
-3. No repositório `luiteemanuel.github.io`, configure **Settings → Pages → Custom domain** com `luite.is-a.dev`.
+3. No repositório `luite.dev`, configure **Settings → Pages → Custom domain** com `luite.is-a.dev`.
